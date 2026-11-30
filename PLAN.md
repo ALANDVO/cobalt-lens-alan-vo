@@ -71,6 +71,10 @@ Acceptance:
 - Parse YAML/JSON/TOML configs as structured nodes
 - Extract relationships from config references
 
+Implementation: `backend/app/services/sql_parser.py`
+
+Tests: `backend/tests/test_sql_parser.py`
+
 ### pdf-doc-parser — PDF Documentation Parser
 
 Status: planned

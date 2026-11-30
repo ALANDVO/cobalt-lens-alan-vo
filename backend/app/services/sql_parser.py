@@ -231,12 +231,26 @@ def _parse_foreign_keys_from_block(block: str) -> List["ForeignKeyInfo"]:
         re.IGNORECASE
     )
     
+    on_update_re = re.compile(r"ON\s+UPDATE\s+(CASCADE|RESTRICT|SET\s+NULL|SET\s+DEFAULT|NO\s+ACTION)", re.IGNORECASE)
+    on_delete_re = re.compile(r"ON\s+DELETE\s+(CASCADE|RESTRICT|SET\s+NULL|SET\s+DEFAULT|NO\s+ACTION)", re.IGNORECASE)
+
     for match in fk_pattern.finditer(block):
         constraint_name = match.group(1) or ""
         fk_columns = [c.strip() for c in match.group(2).split(",")]
         ref_table = match.group(3).strip()
         ref_columns = [c.strip() for c in match.group(4).split(",")]
-        
+
+        # Capture referential actions that follow the REFERENCES clause.
+        tail = block[match.end():]
+        on_update = ""
+        on_delete = ""
+        upd = on_update_re.search(tail)
+        if upd:
+            on_update = re.sub(r"\s+", " ", upd.group(1).strip().upper())
+        dele = on_delete_re.search(tail)
+        if dele:
+            on_delete = re.sub(r"\s+", " ", dele.group(1).strip().upper())
+
         for fk_col in fk_columns:
             for ref_col in ref_columns:
                 fk = ForeignKeyInfo(
@@ -244,6 +258,8 @@ def _parse_foreign_keys_from_block(block: str) -> List["ForeignKeyInfo"]:
                     source_column=fk_col,
                     referent_table=ref_table,
                     referent_column=ref_col,
+                    onupdate=on_update,
+                    ondelete=on_delete,
                 )
                 fks.append(fk)
     
