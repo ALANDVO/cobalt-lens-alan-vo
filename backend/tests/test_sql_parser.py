@@ -144,6 +144,35 @@ class TestParseDDL:
         assert fk.referent_table == "users"
         assert fk.referent_column == "id"
 
+    def test_fk_on_update_on_delete_actions(self):
+        """Foreign key captures ON UPDATE / ON DELETE referential actions."""
+        ddl = (
+            "CREATE TABLE posts ("
+            "id INT PRIMARY KEY, "
+            "user_id INT, "
+            "FOREIGN KEY (user_id) REFERENCES users(id) "
+            "ON DELETE CASCADE ON UPDATE RESTRICT"
+            ");"
+        )
+        result = parse_ddl_statement(ddl)
+        fk = result.tables[0].foreign_keys[0]
+        assert fk.ondelete == "CASCADE"
+        assert fk.onupdate == "RESTRICT"
+
+    def test_fk_set_null_action(self):
+        """Foreign key captures SET NULL action."""
+        ddl = (
+            "CREATE TABLE comments ("
+            "id INT PRIMARY KEY, "
+            "post_id INT, "
+            "FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE SET NULL"
+            ");"
+        )
+        result = parse_ddl_statement(ddl)
+        fk = result.tables[0].foreign_keys[0]
+        assert fk.ondelete == "SET NULL"
+        assert fk.onupdate == ""
+
     def test_multiple_tables(self):
         """Parse DDL with multiple CREATE TABLE statements."""
         ddl = (

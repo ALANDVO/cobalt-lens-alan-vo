@@ -85,8 +85,12 @@
         "Parse YAML/JSON/TOML configs as structured nodes",
         "Extract relationships from config references"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "backend/app/services/sql_parser.py"
+      ],
+      "tests": [
+        "backend/tests/test_sql_parser.py"
+      ]
     },
     {
       "id": "pdf-doc-parser",
