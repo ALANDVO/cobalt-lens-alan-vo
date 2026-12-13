@@ -148,7 +148,7 @@ def _parse_column_definition(col_def: str) -> Optional[ColumnInfo]:
     else:
         # First token is column name, second is type
         col_name = tokens[0]
-        type_str = tokens[1] if len(tokens) > 1 else ""
+        type_str = ' '.join(tokens[1:]) if len(tokens) > 1 else ""
     
     type_normalized = _normalize_type(type_str)
     
