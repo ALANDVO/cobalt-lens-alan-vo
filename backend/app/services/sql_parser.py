@@ -303,6 +303,11 @@ def parse_ddl_statement(ddl: str) -> ParsedSQLResult:
             columns = _split_column_defs(column_content)
             
             for col_def in columns:
+                # Skip FOREIGN KEY constraint lines (handled separately below)
+                if re.search(r"FOREIGN", col_def, re.IGNORECASE):
+                    continue
+                if re.search(r"REFERENCES", col_def, re.IGNORECASE):
+                    continue
                 col_info = _parse_column_definition(col_def)
                 if col_info and col_info.name:
                     table_info.columns.append(col_info)

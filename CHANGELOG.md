@@ -1,6 +1,10 @@
 # Changelog
 
-## 1.8.0 — work-in-progress checkpoint
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.8.1 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
 
@@ -74,3 +78,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 
 Alan Vo · [alanvo.net](https://alanvo.net) · [X: @alanvoasi](https://x.com/alanvoasi)
+
+## 1.8.1 — work-in-progress checkpoint
+
+### Fixed
+- SQL DDL parser: `FOREIGN KEY ... REFERENCES` clauses no longer parsed as column definitions; foreign key relationships now correctly extracted
