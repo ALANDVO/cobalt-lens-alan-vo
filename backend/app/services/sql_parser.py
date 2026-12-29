@@ -308,6 +308,10 @@ def parse_ddl_statement(ddl: str) -> ParsedSQLResult:
                     continue
                 if re.search(r"REFERENCES", col_def, re.IGNORECASE):
                     continue
+                # Skip PRIMARY KEY constraint lines (handled separately above;
+                # these appear as 'PRIMARY KEY (...)' without a leading column name)
+                if re.search(r'^PRIMARY\s+KEY\s*\(', col_def, re.IGNORECASE):
+                    continue
                 col_info = _parse_column_definition(col_def)
                 if col_info and col_info.name:
                     table_info.columns.append(col_info)
